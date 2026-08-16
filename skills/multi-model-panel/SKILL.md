@@ -1,6 +1,6 @@
 ---
 name: multi-model-panel
-description: Use when a question deserves independent perspectives from multiple AI models — the user says "ask the panel", "get second opinions", "brainstorm with codex/grok/antigravity", or a strategy, design, review, or red-team decision would be trusted more if rival models tried to break it first. Covers orchestrating external AI CLIs (codex exec, grok, agy) as parallel consultants.
+description: Use when a question deserves independent perspectives from multiple AI models — the user says "ask the panel", "get second opinions", "brainstorm with codex/grok/antigravity", or a strategy, design, review, or red-team decision would be trusted more if rival models tried to break it first. Also use when the task is to orchestrate external AI CLIs (codex exec, grok, agy) as parallel consultants.
 ---
 
 # Multi-Model Panel
@@ -20,15 +20,20 @@ digraph route {
     "Consultant asserts a fact mid-panel?" [shape=diamond];
     "Verify by source or tag [unverified]\nin the deliverable" [shape=box];
 
+    "Panel proceeds on judgment alone" [shape=box];
+
     "Question arrives" -> "Has a checkable true answer?\n(number, date, spec, API)";
     "Has a checkable true answer?\n(number, date, spec, API)" -> "One sourced research pass\n(WebSearch/WebFetch/primary docs)" [label="yes"];
     "Has a checkable true answer?\n(number, date, spec, API)" -> "Panel" [label="no — judgment"];
     "Panel" -> "Consultant asserts a fact mid-panel?";
     "Consultant asserts a fact mid-panel?" -> "Verify by source or tag [unverified]\nin the deliverable" [label="yes"];
+    "Consultant asserts a fact mid-panel?" -> "Panel proceeds on judgment alone" [label="no"];
 }
 ```
 
 Panels establish judgment, never facts. Model memory never corroborates: three models citing the same analyst firm from training data is **one source, not three votes** — never headline a median or majority of model-remembered numbers. The deliverable cites the fetched source; panel figures are at most cross-checks, each labeled web-verified or training-data-with-cutoff.
+
+## When a panel earns its cost
 
 Panel-worthy: strategy and design calls, tradeoffs, plan/code review, red-teaming, naming, "what would rivals say", "what am I missing". A full panel costs 3 CLI calls per round — spend it on questions worth that, and degrade gracefully to whichever CLIs `command -v codex grok agy` finds (disclose any missing seat).
 
@@ -42,7 +47,7 @@ Round files live in `<scratchpad>/panel/<topic>/`: `brief.md`, `r1-claude.md`, `
 
 **3. COLLIDE — unconditional.** This round runs even when round 1 is unanimous, *especially* then: rival models share training data, so agreement without collision is correlation, not corroboration. Each consultant receives the rivals' entries **verbatim from the files** (your summary would re-anchor them), anonymized as Consultant A/B/C to prevent brand deference, and returns named critiques, a steelman of the position it rejects, and a ranked ballot. You collide too, then adjudicate: what survives, what dies, what merges. If round 1 was unanimous, run the collision as a red-team: every consultant must make the strongest case the consensus is wrong and name the evidence that would flip it.
 
-**4. CONVERGE.** Convergence can only be declared after at least one collision round. For contested questions, iterate beat-the-leader rounds until a stability vote passes ("beat the leading answer or fold") or N consecutive beat attempts fold. Adjudicate on merit, not count: a 3–1 split loses if the dissenter holds the only fact-grounded argument.
+**4. CONVERGE.** Convergence can only be declared after at least one collision round. For contested questions, iterate beat-the-leader rounds until a stability vote passes ("beat the leading answer or fold") or the challenge exhausts — default stop: every remaining seat folds in the same round, or two beat rounds have run, whichever comes first. Adjudicate on merit, not count: a 3–1 split loses if the dissenter holds the only fact-grounded argument.
 
 **5. DELIVER.** The verdict carries: the answer; a per-consultant attribution table; dissent quoted verbatim — the losing argument is information, not noise; every asserted fact source-verified or tagged per the routing rule; killed claims disclosed.
 

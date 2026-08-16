@@ -1,5 +1,7 @@
 # CLI cards — verified invocations (as of 2026-08-16)
 
+Maintenance: these command lines are deliberately mirrored in SKILL.md's dispatch recipe and implemented in references/agent-templates/ (the canonical relay definitions; installed `~/.claude/agents/` and project `.claude/agents/` copies are outputs of install). A flag change updates the cards, the recipe, and the templates together, then re-installs.
+
 Availability check before convening: `command -v codex grok agy` — seat the panel with whatever exists, disclose missing seats in the verdict. Run every call from the project root with a Bash timeout of 600000 ms. All three CLIs are **stateless one-shot processes**: a follow-up prompt must restate everything, including that model's own prior answer verbatim.
 
 ## codex — OpenAI Codex CLI (verified 0.147.0)

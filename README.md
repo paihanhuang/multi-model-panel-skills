@@ -54,6 +54,10 @@ Two design points worth knowing before reading the skill:
 - **Relays are pipes, not brains.** Each relay runs its CLI with stdout redirected to an `OUTPUT:` file and reports only path + exit code + byte count + a deterministic tail. A small relay model physically cannot truncate or summarize a consultant's answer — a failure mode observed eight times in production before this protocol.
 - **Panels establish judgment, never facts.** A checkable number gets one sourced research pass; three models remembering the same analyst firm is one source, not three votes.
 
+## Maintenance
+
+One skill, several homes — keep the arrows pointing one way. The **canonical source is this repo's `skills/multi-model-panel/`**: relay behavior lives in `references/agent-templates/`, CLI flags in `references/cli-cards.md`, and the same command lines are deliberately mirrored in SKILL.md's dispatch recipe (an inline recipe shapes agent behavior better than a pointer — that duplication is a feature, not an accident). To change a CLI flag: update the cards, the recipe, and the templates together, then re-run `./install.sh` — everything under `~/.claude/` is an installed copy, never the place to edit.
+
 ## Provenance
 
 Distilled from a real multi-model consulting engagement and built test-first per the TDD-for-documentation method: five baseline agents were observed failing without the skill (trusting relay summaries, skipping the collision round on unanimity, headlining vote-medians as facts), the skill was written to counter those observed failures, three skill-loaded agents were verified passing every seam, and the relay protocol was smoke-tested live through all three CLIs.
